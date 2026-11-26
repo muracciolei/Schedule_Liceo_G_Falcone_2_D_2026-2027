@@ -1,0 +1,57 @@
+name: Deploy orario 2D su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  administration: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Abilita GitHub Pages se necessario
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              await github.rest.repos.createPagesSite({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                build_type: 'workflow'
+              });
+              core.info('GitHub Pages abilitato con source GitHub Actions');
+            } catch (error) {
+              if (error.status === 409) {
+                core.info('GitHub Pages era già abilitato');
+              } else {
+                throw error;
+              }
+            }
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Carica artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
