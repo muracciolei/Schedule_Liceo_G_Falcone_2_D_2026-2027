@@ -1,28 +1,32 @@
 # Orario classe 2D · Liceo G. Falcone · A.S. 2026–2027
 
-Pagina statica per GitHub Pages con l'orario settimanale della classe 2D.
+Pagina statica per GitHub Pages con l'orario della classe 2D, progettata **mobile-first**.
 
 ## Cos'è dentro
 
-- Tabella orario completa (lunedì–sabato, 8:00–12:00) con intestazione e prima colonna fissate durante lo scorrimento.
-- Legenda con **una sola voce per materia**: il colore è definito una sola volta in `styles.css` (`--subject-bg`) e usato da celle, legenda, statistiche e riepilogo giornaliero. Il doppio `LAT` (e il doppio `ING`) dell'immagine originale è stato eliminato.
-- Evidenziazione di una materia cliccando sulla legenda (clicca di nuovo o premi `Esc` per annullare).
-- Evidenziazione automatica del giorno corrente e della lezione in corso, con riepilogo "La giornata di oggi" aggiornato ogni minuto (disattivabile).
+- **Vista Giorno** (predefinita su smartphone): schede orarie da 8:00 a 13:00, con colore della materia, nome esteso e ore libere. Si cambia giorno con le tab `Lun…Sab`, rimaste fissate in alto durante lo scorrimento; freccia sinistra/destra da tastiera.
+- **Vista Settimana**: tabella completa lunedì–sabato (predefinita su desktop, selezionabile anche su mobile) con intestazione e prima colonna fissate.
+- Il giorno di oggi viene aperto automaticamente; una barra in alto mostra la lezione in corso, la prossima o la fine delle lezioni, aggiornata ogni minuto (evidenziazione disattivabile).
+- Legenda con **una sola voce per materia**: il colore è definito una sola volta in `styles.css` (`--subject-bg`) e usato da schede, tabella, legenda e statistiche. Il doppio `LAT` (e il doppio `ING`) dell'immagine originale è stato eliminato. Toccando una materia la si evidenzia; se non è nel giorno aperto si salta al primo giorno in cui compare.
 - Ore settimanali per materia calcolate dalla tabella (27 ore totali).
 - Tema chiaro/scuro con rispetto delle preferenze di sistema e salvataggio della scelta.
 - Download del calendario ricorrente in formato `.ics` e pulsante Stampa/Salva PDF con CSS dedicato.
-- Accessibilità: tabella semantica, attributi `scope`, navigazione da tastiera, testi `aria-live`, supporto `prefers-reduced-motion` e link "vai all'orario".
+- **Installabile come app** (PWA): manifest, icone 192/512 e service worker che tiene l'orario disponibile offline.
+- Accessibilità: tabella semantica, attributi `scope`, `role="tablist"`, navigazione da tastiera, testi `aria-live`, supporto `prefers-reduced-motion` e link "vai all'orario".
 
 ## File
 
 | File | Contenuto |
 | --- | --- |
-| `index.html` | Struttura, tabella e legenda |
-| `styles.css` | Tema, colori materia, responsive e stampa |
-| `app.js` | Interazioni, statistiche, giorno corrente, export `.ics` |
+| `index.html` | Struttura, vista giorno, tabella e legenda |
+| `styles.css` | Mobile-first: tema, colori materia, breakpoint, stampa |
+| `app.js` | Viste, schede giorno, statistiche, giorno corrente, export `.ics` |
+| `manifest.webmanifest` | Metadati da installare come app |
+| `sw.js` | Cache offline dell'app shell |
+| `icon-192.png`, `icon-512.png` | Icone installazione |
 | `favicon.svg` | Icona del sito |
 
-Nessuna dipendenza o build step: funziona aprendo `index.html` direttamente.
+Nessuna dipendenza o build step: funziona aprendo `index.html` direttamente (l'installazione PWA richiede HTTPS o localhost).
 
 ## Pubblicazione su GitHub Pages
 
@@ -50,7 +54,7 @@ git push -u origin main
 
 ## Modifiche all'orario
 
-- Le lezioni si modificano direttamente in `index.html`, dentro `<tbody>`: ogni `<span class="lesson" data-subject="...">` è una lezione. Per una cella vuota lascia il `<td class="empty">`.
+- Le lezioni si modificano direttamente in `index.html`, dentro `<tbody>`: ogni `<span class="lesson" data-subject="...">` è una lezione. Per una cella vuota lascia il `<td class="empty">`. La vista Giorno, le statistiche e il file `.ics` si generano automaticamente da questa tabella: non vanno modificati a mano.
 - I nomi completi delle materie (usati nel riepilogo e nel file `.ics`) sono in `SUBJECT_NAMES` in `app.js`.
 - Per cambiare un colore modifica solo la variabile corrispondente all'inizio di `styles.css`: si aggiorna automaticamente in tutta la pagina.
 - Le date indicative del calendario `.ics` (`FIRST_MONDAY` e `RRULE_UNTIL`) sono in `app.js`.
