@@ -1,0 +1,26 @@
+{
+  "name": "Orario classe 2D · Liceo G. Falcone",
+  "short_name": "Orario 2D",
+  "description": "Orario settimanale della classe 2D, anno scolastico 2026-2027.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5fa",
+  "theme_color": "#0b2a5b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
