@@ -26,13 +26,17 @@ Nessuna dipendenza o build step: funziona aprendo `index.html` direttamente.
 
 ## Pubblicazione su GitHub Pages
 
-1. Fai il push del contenuto di questa cartella sul branch `main` del repository
-   `https://github.com/muracciolei/Schedule_Liceo_G_Falcone_2_D_2026-2027.git`.
-2. Su GitHub apri **Settings → Pages**.
-3. In **Build and deployment** seleziona **Deploy from a branch**.
-4. Scegli branch `main` e cartella `/ (root)`, poi **Save**.
-5. L'indirizzo sarà:
+Il sito è già pubblicato. Il workflow `.github/workflows/deploy.yml` copia
+automaticamente i file del sito dal branch `main` al branch `gh-pages` a ogni push,
+che è la fonte configurata di GitHub Pages.
+
+1. Fai il push delle modifiche sul branch `main`.
+2. Il workflow **Deploy orario 2D su GitHub Pages** aggiorna `gh-pages`.
+3. Dopo un paio di minuti l'indirizzo è:
    `https://muracciolei.github.io/Schedule_Liceo_G_Falcone_2_D_2026-2027/`
+
+Se in futuro devi riattivare Pages da zero: **Settings → Pages → Build and
+deployment → Deploy from a branch → gh-pages / (root) → Save**.
 
 Esempio di push da questa cartella:
 
